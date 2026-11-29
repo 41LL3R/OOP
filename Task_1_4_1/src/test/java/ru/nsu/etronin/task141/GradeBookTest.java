@@ -74,10 +74,10 @@ class GradeBookTest {
         gradeBook.printAllAssessments();
 
         String lineSeparator = System.lineSeparator();
-        String expectedOutput = "--- Зачетная книжка: Иванов Иван ---" + lineSeparator +
-                "[Семестр 1] Математика (Экзамен): 5" + lineSeparator +
-                "[Семестр 2] Физика (Экзамен): 4" + lineSeparator +
-                "--------------------------------------" + lineSeparator;
+        String expectedOutput = "--- Зачетная книжка: Иванов Иван ---" + lineSeparator
+                + "[Семестр 1] Математика (Экзамен): 5" + lineSeparator
+                + "[Семестр 2] Физика (Экзамен): 4" + lineSeparator
+                + "--------------------------------------" + lineSeparator;
 
         assertEquals(expectedOutput, outContent.toString());
     }
@@ -87,8 +87,8 @@ class GradeBookTest {
         gradeBook.printAllAssessments();
 
         String lineSeparator = System.lineSeparator();
-        String expectedOutput = "--- Зачетная книжка: Иванов Иван ---" + lineSeparator +
-                "--------------------------------------" + lineSeparator;
+        String expectedOutput = "--- Зачетная книжка: Иванов Иван ---" + lineSeparator
+                + "--------------------------------------" + lineSeparator;
 
         assertEquals(expectedOutput, outContent.toString());
     }
