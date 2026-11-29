@@ -1,9 +1,12 @@
-package ru.nsu.etronin.Task_1_4_1;
+package ru.nsu.etronin.task141;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Все оценки.
+ */
 public class GradeBook {
     private final Student student;
     private final List<Assessment> assessments;
@@ -17,18 +20,29 @@ public class GradeBook {
         assessments.add(assessment);
     }
 
-    public Student getStudent() { return student; }
+    public Student getStudent() {
+        return student;
+    }
 
     public List<Assessment> getAssessments() {
         return Collections.unmodifiableList(assessments);
     }
 
+    /**
+     * Вывод текущего семестра.
+     *
+     * @return номер
+     */
     public int getCurrentSemester() {
         return assessments.stream()
                 .mapToInt(Assessment::getSemester)
                 .max()
                 .orElse(1);
     }
+
+    /**
+     * Вывод всех оценок.
+     */
 
     public void printAllAssessments() {
         System.out.println("--- Зачетная книжка: " + student.getFullName() + " ---");

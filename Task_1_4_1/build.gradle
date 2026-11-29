@@ -3,7 +3,7 @@ plugins {
     id 'jacoco'
 }
 
-group = 'ru.nsu.etronin.Task_1_4_1'
+group = 'ru.nsu.etronin.task141'
 version = '1.0-SNAPSHOT'
 
 repositories {

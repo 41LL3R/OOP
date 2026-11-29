@@ -1,4 +1,4 @@
-package ru.nsu.etronin.Task_1_4_1;
+package ru.nsu.etronin.task141;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

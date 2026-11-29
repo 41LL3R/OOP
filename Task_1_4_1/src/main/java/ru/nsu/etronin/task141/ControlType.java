@@ -1,5 +1,8 @@
-package ru.nsu.etronin.Task_1_4_1;
+package ru.nsu.etronin.task141;
 
+/**
+ * Тип выставленной оценки.
+ */
 public enum ControlType {
     EXAM("Экзамен"),
     DIFF_CREDIT("Дифференцированный зачет"),
@@ -12,6 +15,11 @@ public enum ControlType {
 
     private final String name;
 
-    ControlType(String name) { this.name = name; }
-    public String getName() { return name; }
+    ControlType(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
 }
