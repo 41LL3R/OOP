@@ -24,8 +24,8 @@ public class Main {
         System.out.println("Средний балл: " + calculateAverage(book1));
         System.out.println("Перевод на бюджет: " + transferService.canTransferToBudget(book1));
         ScholarshipService scholarshipService = new ScholarshipService();
-        System.out.println("Повышенная стипендия: " +
-                scholarshipService.canGetIncreasedScholarship(book1));
+        System.out.println("Повышенная стипендия: "
+                + scholarshipService.canGetIncreasedScholarship(book1));
 
         System.out.println("\n--- Сценарий 2: Отличник ---");
         Student student2 = new Student("Новиков Егор", false);

@@ -26,8 +26,8 @@ public class TransferService {
         int previousSemester = currentSemester - 1;
 
         return gradeBook.getAssessments().stream()
-                .filter(a -> a.getSemester() == currentSemester ||
-                        a.getSemester() == previousSemester)
+                .filter(a -> a.getSemester() == currentSemester
+                        || a.getSemester() == previousSemester)
                 .noneMatch(a -> a.getGrade() == 3);
     }
 }
