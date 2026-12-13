@@ -29,6 +29,6 @@ class ElementTest {
     void shouldNotEquateDifferentClassesWithSameContent() {
         Element text = new Text("А");
         Element bold = new Bold("А");
-        assertNotEquals(text, bold);
+        assertNotEquals(bold, text);
     }
 }

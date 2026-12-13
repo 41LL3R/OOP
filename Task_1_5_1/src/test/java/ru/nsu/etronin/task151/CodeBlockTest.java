@@ -23,16 +23,30 @@ class CodeBlockTest {
 
     @Test
     void shouldBeEqualWhenLanguageAndContentAreSame() {
-        assertEquals(codeBlock, new CodeBlock("java", new Text("int x = 5;")));
+        CodeBlock expected = new CodeBlock("java", new Text("int x = 5;"));
+        assertEquals(expected, codeBlock);
     }
 
     @Test
     void shouldNotBeEqualWhenLanguageIsDifferent() {
-        assertNotEquals(codeBlock, new CodeBlock("python", new Text("int x = 5;")));
+        CodeBlock expected = new CodeBlock("python", new Text("int x = 5;"));
+        assertNotEquals(expected, codeBlock);
     }
 
     @Test
     void shouldNotBeEqualWhenContentIsDifferent() {
-        assertNotEquals(codeBlock, new CodeBlock("java", new Text("int y = 10;")));
+        CodeBlock expected = new CodeBlock("java", new Text("int y = 10;"));
+        assertNotEquals(expected, codeBlock);
+    }
+
+    @Test
+    void hashCodeShouldBeConsistentWithEquals() {
+        CodeBlock expected = new CodeBlock("java", new Text("int x = 5;"));
+        assertEquals(expected.hashCode(), codeBlock.hashCode());
+    }
+
+    @Test
+    void shouldNotBeEqualToNull() {
+        assertNotEquals(null, codeBlock);
     }
 }

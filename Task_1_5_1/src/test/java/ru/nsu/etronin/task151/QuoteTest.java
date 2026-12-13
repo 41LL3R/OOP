@@ -34,11 +34,19 @@ class QuoteTest {
 
     @Test
     void shouldBeEqualWhenInnerContentIsSame() {
-        assertEquals(quote, new Quote(new Text("Мудрая мысль")));
+        Quote expected = new Quote(new Text("Мудрая мысль"));
+        assertEquals(expected, quote);
     }
 
     @Test
     void shouldNotBeEqualWhenInnerContentIsDifferent() {
-        assertNotEquals(quote, new Quote(new Text("Другая мысль")));
+        Quote expected = new Quote(new Text("Другая мысль"));
+        assertNotEquals(expected, quote);
+    }
+
+    @Test
+    void hashCodeShouldBeConsistentWithEquals() {
+        Quote expected = new Quote(new Text("Мудрая мысль"));
+        assertEquals(expected.hashCode(), quote.hashCode());
     }
 }

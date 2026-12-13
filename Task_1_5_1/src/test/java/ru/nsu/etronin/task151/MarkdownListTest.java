@@ -37,18 +37,32 @@ class MarkdownListTest {
 
     @Test
     void shouldBeEqualWhenItemsAreSame() {
-        MarkdownList other = new MarkdownList.Builder()
+        MarkdownList expected = new MarkdownList.Builder()
                 .addItem("Пункт 1")
                 .addItem("Пункт 2")
                 .build();
-        assertEquals(list, other);
+        assertEquals(expected, list);
     }
 
     @Test
     void shouldNotBeEqualWhenItemsAreDifferent() {
-        MarkdownList other = new MarkdownList.Builder()
+        MarkdownList expected = new MarkdownList.Builder()
                 .addItem("Другой пункт")
                 .build();
-        assertNotEquals(list, other);
+        assertNotEquals(expected, list);
+    }
+
+    @Test
+    void hashCodeShouldBeConsistentWithEquals() {
+        MarkdownList expected = new MarkdownList.Builder()
+                .addItem("Пункт 1")
+                .addItem("Пункт 2")
+                .build();
+        assertEquals(expected.hashCode(), list.hashCode());
+    }
+
+    @Test
+    void shouldNotBeEqualToNull() {
+        assertNotEquals(null, list);
     }
 }

@@ -22,18 +22,29 @@ class TextTest {
 
     @Test
     void shouldBeEqualWhenContentIsSame() {
-        Text other = new Text("Привет");
-        assertEquals(text, other);
+        Text expected = new Text("Привет");
+        assertEquals(expected, text);
     }
 
     @Test
     void shouldNotBeEqualWhenContentIsDifferent() {
-        Text other = new Text("Пока");
-        assertNotEquals(text, other);
+        Text expected = new Text("Пока");
+        assertNotEquals(expected, text);
     }
 
     @Test
     void shouldNotBeEqualToNull() {
         assertNotEquals(null, text);
+    }
+
+    @Test
+    void shouldNotBeEqualToDifferentClass() {
+        assertNotEquals(new Bold("Привет"), text);
+    }
+
+    @Test
+    void hashCodeShouldBeConsistentWithEquals() {
+        Text expected = new Text("Привет");
+        assertEquals(expected.hashCode(), text.hashCode());
     }
 }

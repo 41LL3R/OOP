@@ -33,11 +33,30 @@ class HeadingTest {
 
     @Test
     void shouldBeEqualWhenLevelAndTextAreSame() {
-        assertEquals(heading, new Heading(2, "Мой заголовок"));
+        Heading expected = new Heading(2, "Мой заголовок");
+        assertEquals(expected, heading);
     }
 
     @Test
     void shouldNotBeEqualWhenLevelIsDifferent() {
-        assertNotEquals(heading, new Heading(3, "Мой заголовок"));
+        Heading expected = new Heading(3, "Мой заголовок");
+        assertNotEquals(expected, heading);
+    }
+
+    @Test
+    void shouldSerializeLevel1And6() {
+        assertEquals("# Уровень 1", new Heading(1, "Уровень 1").serialize());
+        assertEquals("###### Уровень 6", new Heading(6, "Уровень 6").serialize());
+    }
+
+    @Test
+    void hashCodeShouldBeConsistentWithEquals() {
+        Heading expected = new Heading(2, "Мой заголовок");
+        assertEquals(expected.hashCode(), heading.hashCode());
+    }
+
+    @Test
+    void shouldNotBeEqualToNull() {
+        assertNotEquals(null, heading);
     }
 }

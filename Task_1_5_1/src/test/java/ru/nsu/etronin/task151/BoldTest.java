@@ -22,17 +22,19 @@ class BoldTest {
 
     @Test
     void shouldBeEqualWhenContentIsSame() {
-        assertEquals(bold, new Bold("Важно"));
+        Bold expected = new Bold("Важно");
+        assertEquals(expected, bold);
     }
 
     @Test
     void shouldNotBeEqualWhenContentIsDifferent() {
-        assertNotEquals(bold, new Bold("Другое"));
+        Bold expected = new Bold("Другое");
+        assertNotEquals(expected, bold);
     }
 
     @Test
     void shouldNotBeEqualToTextWithSameContent() {
-        // Благодаря getClass() в equals, Bold не равен Text
-        assertNotEquals(bold, new Text("Важно"));
+        Text expected = new Text("Важно");
+        assertNotEquals(expected, bold);
     }
 }
