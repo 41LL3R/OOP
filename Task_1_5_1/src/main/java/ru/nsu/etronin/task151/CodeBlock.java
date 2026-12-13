@@ -2,6 +2,9 @@ package ru.nsu.etronin.task151;
 
 import java.util.Objects;
 
+/**
+ * Блок кода.
+ */
 public class CodeBlock extends Element {
     private final String language;
     private final Element content;
@@ -18,11 +21,15 @@ public class CodeBlock extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         CodeBlock codeBlock = (CodeBlock) o;
-        return Objects.equals(language, codeBlock.language) &&
-                Objects.equals(content, codeBlock.content);
+        return Objects.equals(language, codeBlock.language)
+                && Objects.equals(content, codeBlock.content);
     }
 
     @Override

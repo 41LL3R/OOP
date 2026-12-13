@@ -29,7 +29,8 @@ class MainTest {
 
         String output = outContent.toString();
 
-        assertTrue(output.contains("Обычный текст | **Жирный** | *Курсив* | ~~Зачеркнутый~~ | `int x = 5;`"));
+        assertTrue(output.contains("Обычный текст | **Жирный** | *Курсив* |"
+                + " ~~Зачеркнутый~~ | `int x = 5;`"));
 
         assertTrue(output.contains("## Мой заголовок"));
 
@@ -44,7 +45,7 @@ class MainTest {
 
         assertTrue(output.contains("=== Проверка equals ==="));
         assertTrue(output.contains("Bold(Жирный) == Bold(Жирный): true"));
-        assertTrue(output.contains("Text(А) == Bold(А): false")); 
+        assertTrue(output.contains("Text(А) == Bold(А): false"));
         assertTrue(output.contains("Cursive(А) == Cursive(А): true"));
     }
 }

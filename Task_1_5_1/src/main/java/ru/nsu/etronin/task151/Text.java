@@ -2,6 +2,9 @@ package ru.nsu.etronin.task151;
 
 import java.util.Objects;
 
+/**
+ * Простой текст.
+ */
 public class Text extends Element {
     protected final String content;
 
@@ -16,8 +19,12 @@ public class Text extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Text text = (Text) o;
         return Objects.equals(content, text.content);
     }

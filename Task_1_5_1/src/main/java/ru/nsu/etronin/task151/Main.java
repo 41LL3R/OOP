@@ -1,16 +1,25 @@
 package ru.nsu.etronin.task151;
 
+/**
+ * Главный класс.
+ */
 public class Main {
+
+    /**
+     * Тест.
+     *
+     * @param args аргументы
+     */
     public static void main(String[] args) {
         Element text = new Text("Обычный текст");
         Element bold = new Bold("Жирный");
-        Element italic = new Cursive("Курсив");
-        Element strike = new Crossed("Зачеркнутый");
+        Element cursive = new Cursive("Курсив");
+        Element crossed = new Crossed("Зачеркнутый");
         Element inlineCode = new Inline("int x = 5;");
 
-        System.out.println(text.serialize() + " | " + bold.serialize() + " | " +
-                italic.serialize() + " | " + strike.serialize() + " | " +
-                inlineCode.serialize());
+        System.out.println(text.serialize() + " | " + bold.serialize() + " | "
+                + cursive.serialize() + " | " + crossed.serialize() + " | "
+                + inlineCode.serialize());
         System.out.println();
 
         Element heading = new Heading(2, "Мой заголовок");
@@ -33,8 +42,10 @@ public class Main {
         System.out.println(code.serialize());
 
         System.out.println("\n=== Проверка equals ===");
-        System.out.println("Bold(Жирный) == Bold(Жирный): " + new Bold("Жирный").equals(new Bold("Жирный")));
+        System.out.println("Bold(Жирный) == Bold(Жирный): "
+                + new Bold("Жирный").equals(new Bold("Жирный")));
         System.out.println("Text(А) == Bold(А): " + new Text("А").equals(new Bold("А")));
-        System.out.println("Cursive(А) == Cursive(А): " + new Cursive("А").equals(new Cursive("А")));
+        System.out.println("Cursive(А) == Cursive(А): "
+                + new Cursive("А").equals(new Cursive("А")));
     }
 }

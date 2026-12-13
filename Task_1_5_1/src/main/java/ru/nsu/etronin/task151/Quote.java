@@ -2,6 +2,9 @@ package ru.nsu.etronin.task151;
 
 import java.util.Objects;
 
+/**
+ * Цитата.
+ */
 public class Quote extends Element {
     private final Element content;
 
@@ -22,8 +25,12 @@ public class Quote extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Quote quote = (Quote) o;
         return Objects.equals(content, quote.content);
     }

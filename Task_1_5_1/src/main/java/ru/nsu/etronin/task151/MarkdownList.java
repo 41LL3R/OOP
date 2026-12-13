@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Списки.
+ */
 public class MarkdownList extends Element {
     private final List<Element> items;
 
@@ -22,8 +25,12 @@ public class MarkdownList extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         MarkdownList that = (MarkdownList) o;
         return Objects.equals(items, that.items);
     }
@@ -33,6 +40,9 @@ public class MarkdownList extends Element {
         return Objects.hash(items);
     }
 
+    /**
+     * Строитель списка.
+     */
     public static class Builder {
         private final List<Element> items = new ArrayList<>();
 

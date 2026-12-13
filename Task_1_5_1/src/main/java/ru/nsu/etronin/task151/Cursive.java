@@ -1,5 +1,8 @@
 package ru.nsu.etronin.task151;
 
+/**
+ * Курсив.
+ */
 public class Cursive extends Text {
 
     public Cursive(String content) {
