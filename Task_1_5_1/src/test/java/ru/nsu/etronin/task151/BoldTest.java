@@ -21,6 +21,12 @@ class BoldTest {
     }
 
     @Test
+    void shouldWrapElement() {
+        Bold boldCursive = new Bold(new Cursive("текст"));
+        assertEquals("***текст***", boldCursive.serialize());
+    }
+
+    @Test
     void shouldBeEqualWhenContentIsSame() {
         Bold expected = new Bold("Важно");
         assertEquals(expected, bold);
@@ -33,13 +39,25 @@ class BoldTest {
     }
 
     @Test
-    void shouldNotBeEqualToTextWithSameContent() {
-        Text expected = new Text("Важно");
-        assertNotEquals(expected, bold);
+    void shouldNotBeEqualToNull() {
+        assertNotEquals(null, bold);
     }
+
     @Test
-    void shouldWrapElement() {
-        Bold bold = new Bold(new Cursive("текст"));
-        assertEquals("***текст***", bold.serialize());
+    void shouldNotBeEqualToDifferentClass() {
+        assertNotEquals(new Text("Важно"), bold);
+    }
+
+    @Test
+    void shouldBeEqualToElementConstructorVersion() {
+        Bold fromString = new Bold("Важно");
+        Bold fromElement = new Bold(new Text("Важно"));
+        assertEquals(fromString, fromElement);
+    }
+
+    @Test
+    void hashCodeShouldBeConsistentWithEquals() {
+        Bold expected = new Bold("Важно");
+        assertEquals(expected.hashCode(), bold.hashCode());
     }
 }

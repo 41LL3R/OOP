@@ -12,6 +12,11 @@ public class Inline extends Element {
         this(new Text(content));
     }
 
+    /**
+     * Проверка переноса строки.
+     *
+     * @param content передаваемая строка
+     */
     public Inline(Element content) {
         this.content = content;
         String serialized = content.serialize();
@@ -30,8 +35,12 @@ public class Inline extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Inline inline = (Inline) o;
         return Objects.equals(content, inline.content);
     }

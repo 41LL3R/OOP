@@ -18,9 +18,9 @@ public class Main {
         Element crossed = new Crossed("Зачеркнутый");
         Element inline = new Inline("int x = 5;");
 
-        System.out.println(text.serialize() + " | " + bold.serialize() + " | " +
-                cursive.serialize() + " | " + crossed.serialize() + " | " +
-                inline.serialize());
+        System.out.println(text.serialize() + " | " + bold.serialize() + " | "
+                + cursive.serialize() + " | " + crossed.serialize() + " | "
+                + inline.serialize());
 
         // 2. Комбинирование стилей (Жирный курсив)
         Element boldCursive = new Bold(new Cursive("Жирный курсив"));
