@@ -47,6 +47,7 @@ class TextTest {
         Text expected = new Text("Привет");
         assertEquals(expected.hashCode(), text.hashCode());
     }
+
     @Test
     void shouldShieldingSpecialCharacters() {
         Text text = new Text("Текст * со звездочкой");

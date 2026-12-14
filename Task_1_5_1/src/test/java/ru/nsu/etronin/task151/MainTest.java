@@ -28,12 +28,14 @@ class MainTest {
         Main.main(new String[]{});
         String output = outContent.toString();
 
-        assertTrue(output.contains("Обычный \\*текст\\* | **Жирный** | *Курсив* | ~~Зачеркнутый~~ | `int x = 5;`"));
+        assertTrue(output.contains("Обычный \\*текст\\* | **Жирный** |"
+                + " *Курсив* | ~~Зачеркнутый~~ | `int x = 5;`"));
         assertTrue(output.contains("***Жирный курсив***"));
         assertTrue(output.contains("## Мой заголовок"));
         assertTrue(output.contains("- Первый пункт"));
         assertTrue(output.contains("> Мудрая мысль"));
         assertTrue(output.contains("```java"));
-        assertTrue(output.contains("Ошибка при создании Inline: Однострочный код (Inline) не может содержать переносы строк."));
+        assertTrue(output.contains("Ошибка при создании Inline: Однострочный"
+                + " код (Inline) не может содержать переносы строк."));
     }
 }
