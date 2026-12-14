@@ -9,6 +9,11 @@ import java.util.Objects;
 public class Quote extends Element {
     private final Element content;
 
+    /**
+     * Проверка на null.
+     *
+     * @param content элемент
+     */
     public Quote(Element content) {
         if (content == null) {
             throw new IllegalArgumentException("Элемент внутри Quote не может быть null");

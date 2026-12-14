@@ -8,6 +8,11 @@ import java.util.Objects;
 public class Bold extends Element {
     private final Element content;
 
+    /**
+     * Проверка на null.
+     *
+     * @param content текст
+     */
     public Bold(String content) {
         if (content == null) {
             throw new IllegalArgumentException("Текст жирного элемента не может быть null");
@@ -15,6 +20,11 @@ public class Bold extends Element {
         this.content = new Text(content);
     }
 
+    /**
+     * Проверка на null.
+     *
+     * @param content элемент
+     */
     public Bold(Element content) {
         if (content == null) {
             throw new IllegalArgumentException("Элемент внутри Bold не может быть null");

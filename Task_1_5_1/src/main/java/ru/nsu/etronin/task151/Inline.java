@@ -8,6 +8,11 @@ import java.util.Objects;
 public class Inline extends Element {
     private final Element content;
 
+    /**
+     * Проверка на null.
+     *
+     * @param content строка
+     */
     public Inline(String content) {
         if (content == null) {
             throw new IllegalArgumentException("Строка однострочного кода не может быть null");
@@ -16,6 +21,11 @@ public class Inline extends Element {
         checkSingleLine(this.content);
     }
 
+    /**
+     * Проверка на null.
+     *
+     * @param content элемент
+     */
     public Inline(Element content) {
         if (content == null) {
             throw new IllegalArgumentException("Элемент внутри Inline не может быть null");
@@ -31,7 +41,8 @@ public class Inline extends Element {
         }
         if (serialized.contains("\n") || serialized.contains("\r")) {
             throw new IllegalArgumentException(
-                    "Однострочный код (Inline) не может содержать переносы строк. Используйте CodeBlock."
+                    "Однострочный код (Inline) не может"
+                            + " содержать переносы строк. Используйте CodeBlock."
             );
         }
     }

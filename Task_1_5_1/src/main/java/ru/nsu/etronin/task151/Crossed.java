@@ -8,6 +8,11 @@ import java.util.Objects;
 public class Crossed extends Element {
     private final Element content;
 
+    /**
+     * Проверка на null.
+     *
+     * @param content текст
+     */
     public Crossed(String content) {
         if (content == null) {
             throw new IllegalArgumentException("Текст зачеркнутого элемента не может быть null");
@@ -15,6 +20,11 @@ public class Crossed extends Element {
         this.content = new Text(content);
     }
 
+    /**
+     * Проверка на null.
+     *
+     * @param content элемент
+     */
     public Crossed(Element content) {
         if (content == null) {
             throw new IllegalArgumentException("Элемент внутри Crossed не может быть null");

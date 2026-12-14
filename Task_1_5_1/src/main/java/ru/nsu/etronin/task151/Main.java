@@ -17,9 +17,9 @@ public class Main {
         Element crossed = new Crossed("Зачеркнутый");
         Element inline = new Inline("int x = 5;");
 
-        System.out.println(text.serialize() + " | " + bold.serialize() + " | " +
-                cursive.serialize() + " | " + crossed.serialize() + " | " +
-                inline.serialize());
+        System.out.println(text.serialize() + " | " + bold.serialize() + " | "
+                + cursive.serialize() + " | " + crossed.serialize() + " | "
+                + inline.serialize());
         System.out.println();
 
         Element boldCursive = new Bold(new Cursive("Жирный курсив"));
@@ -46,9 +46,11 @@ public class Main {
         System.out.println(code.serialize());
 
         System.out.println("\n=== Проверка equals ===");
-        System.out.println("Bold(Жирный) == Bold(Жирный): " + new Bold("Жирный").equals(new Bold("Жирный")));
+        System.out.println("Bold(Жирный) == Bold(Жирный): "
+                + new Bold("Жирный").equals(new Bold("Жирный")));
         System.out.println("Text(А) == Bold(А): " + new Text("А").equals(new Bold("А")));
-        System.out.println("Cursive(А) == Cursive(А): " + new Cursive("А").equals(new Cursive("А")));
+        System.out.println("Cursive(А) == Cursive(А): "
+                + new Cursive("А").equals(new Cursive("А")));
 
         try {
             new Inline("код\nв две строки");

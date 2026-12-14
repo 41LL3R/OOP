@@ -52,6 +52,13 @@ public class MarkdownList extends Element {
     public static class Builder {
         private final List<Element> items = new ArrayList<>();
 
+        /**
+         * Проверка на null.
+         *
+         * @param text текст
+         *
+         * @return элемент списка
+         */
         public Builder addItem(String text) {
             if (text == null) {
                 throw new IllegalArgumentException("Текст пункта списка не может быть null");
@@ -60,6 +67,13 @@ public class MarkdownList extends Element {
             return this;
         }
 
+        /**
+         * Проверка на null.
+         *
+         * @param element элемент
+         *
+         * @return элемент списка
+         */
         public Builder addItem(Element element) {
             if (element == null) {
                 throw new IllegalArgumentException("Элемент списка не может быть null");

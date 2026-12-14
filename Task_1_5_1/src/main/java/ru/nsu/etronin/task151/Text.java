@@ -8,6 +8,11 @@ import java.util.Objects;
 public class Text extends Element {
     protected final String content;
 
+    /**
+     * Проверка на null.
+     *
+     * @param content текст
+     */
     public Text(String content) {
         if (content == null) {
             throw new IllegalArgumentException("Текст не может быть null");
