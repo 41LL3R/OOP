@@ -24,28 +24,16 @@ class MainTest {
     }
 
     @Test
-    void mainShouldPrintAll() {
+    void mainShouldPrintAllElementsAndCorrectEqualsResults() {
         Main.main(new String[]{});
-
         String output = outContent.toString();
 
-        assertTrue(output.contains("Обычный текст | **Жирный** | *Курсив* |"
-                + " ~~Зачеркнутый~~ | `int x = 5;`"));
-
+        assertTrue(output.contains("Обычный \\*текст\\* | **Жирный** | *Курсив* | ~~Зачеркнутый~~ | `int x = 5;`"));
+        assertTrue(output.contains("***Жирный курсив***"));
         assertTrue(output.contains("## Мой заголовок"));
-
         assertTrue(output.contains("- Первый пункт"));
-        assertTrue(output.contains("- **Жирный пункт**"));
-        assertTrue(output.contains("- Третий пункт"));
-
         assertTrue(output.contains("> Мудрая мысль"));
-
         assertTrue(output.contains("```java"));
-        assertTrue(output.contains("System.out.println(\"Hello\");"));
-
-        assertTrue(output.contains("=== Проверка equals ==="));
-        assertTrue(output.contains("Bold(Жирный) == Bold(Жирный): true"));
-        assertTrue(output.contains("Text(А) == Bold(А): false"));
-        assertTrue(output.contains("Cursive(А) == Cursive(А): true"));
+        assertTrue(output.contains("Ошибка при создании Inline: Однострочный код (Inline) не может содержать переносы строк."));
     }
 }

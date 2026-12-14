@@ -11,41 +11,46 @@ public class Main {
      * @param args аргументы
      */
     public static void main(String[] args) {
-        Element text = new Text("Обычный текст");
+        // 1. Текст с форматированием и экранированием
+        Element text = new Text("Обычный *текст*");
         Element bold = new Bold("Жирный");
         Element cursive = new Cursive("Курсив");
         Element crossed = new Crossed("Зачеркнутый");
-        Element inlineCode = new Inline("int x = 5;");
+        Element inline = new Inline("int x = 5;");
 
-        System.out.println(text.serialize() + " | " + bold.serialize() + " | "
-                + cursive.serialize() + " | " + crossed.serialize() + " | "
-                + inlineCode.serialize());
-        System.out.println();
+        System.out.println(text.serialize() + " | " + bold.serialize() + " | " +
+                cursive.serialize() + " | " + crossed.serialize() + " | " +
+                inline.serialize());
 
+        // 2. Комбинирование стилей (Жирный курсив)
+        Element boldCursive = new Bold(new Cursive("Жирный курсив"));
+        System.out.println(boldCursive.serialize());
+
+        // 3. Заголовок
         Element heading = new Heading(2, "Мой заголовок");
         System.out.println(heading.serialize());
-        System.out.println();
 
+        // 4. Список
         MarkdownList list = new MarkdownList.Builder()
                 .addItem("Первый пункт")
                 .addItem(new Bold("Жирный пункт"))
-                .addItem("Третий пункт")
                 .build();
         System.out.println(list.serialize());
-        System.out.println();
 
+        // 5. Цитата
         Element quote = new Quote(new Text("Мудрая мысль"));
         System.out.println(quote.serialize());
-        System.out.println();
 
+        // 6. Блок кода
         Element code = new CodeBlock("java", new Text("System.out.println(\"Hello\");"));
         System.out.println(code.serialize());
 
-        System.out.println("\n=== Проверка equals ===");
-        System.out.println("Bold(Жирный) == Bold(Жирный): "
-                + new Bold("Жирный").equals(new Bold("Жирный")));
-        System.out.println("Text(А) == Bold(А): " + new Text("А").equals(new Bold("А")));
-        System.out.println("Cursive(А) == Cursive(А): "
-                + new Cursive("А").equals(new Cursive("А")));
+        // Проверка исключения в Inline
+        try {
+            Element badInline = new Inline("код\nв две строки");
+            System.out.println(badInline.serialize());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка при создании Inline: " + e.getMessage());
+        }
     }
 }

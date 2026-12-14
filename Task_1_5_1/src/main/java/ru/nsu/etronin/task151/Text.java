@@ -9,12 +9,19 @@ public class Text extends Element {
     protected final String content;
 
     public Text(String content) {
-        this.content = content;
+        this.content = content == null ? "" : content;
+    }
+
+    protected String shielding(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.replaceAll("([\\\\`*_{}\\[\\]()#+\\-.!~])", "\\\\$1");
     }
 
     @Override
     public String serialize() {
-        return content;
+        return shielding(content);
     }
 
     @Override

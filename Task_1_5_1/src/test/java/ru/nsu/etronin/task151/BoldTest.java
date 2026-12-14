@@ -37,4 +37,9 @@ class BoldTest {
         Text expected = new Text("Важно");
         assertNotEquals(expected, bold);
     }
+    @Test
+    void shouldWrapElement() {
+        Bold bold = new Bold(new Cursive("текст"));
+        assertEquals("***текст***", bold.serialize());
+    }
 }
