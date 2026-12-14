@@ -2,6 +2,7 @@ package ru.nsu.etronin.task151;
 
 import java.util.Objects;
 
+
 /**
  * Цитата.
  */
@@ -9,6 +10,9 @@ public class Quote extends Element {
     private final Element content;
 
     public Quote(Element content) {
+        if (content == null) {
+            throw new IllegalArgumentException("Элемент внутри Quote не может быть null");
+        }
         this.content = content;
     }
 

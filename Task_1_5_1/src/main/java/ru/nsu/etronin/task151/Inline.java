@@ -9,21 +9,29 @@ public class Inline extends Element {
     private final Element content;
 
     public Inline(String content) {
-        this(new Text(content));
+        if (content == null) {
+            throw new IllegalArgumentException("Строка однострочного кода не может быть null");
+        }
+        this.content = new Text(content);
+        checkSingleLine(this.content);
     }
 
-    /**
-     * Проверка переноса строки.
-     *
-     * @param content передаваемая строка
-     */
     public Inline(Element content) {
+        if (content == null) {
+            throw new IllegalArgumentException("Элемент внутри Inline не может быть null");
+        }
+        checkSingleLine(content);
         this.content = content;
-        String serialized = content.serialize();
+    }
+
+    private void checkSingleLine(Element element) {
+        String serialized = element.serialize();
+        if (serialized == null) {
+            throw new IllegalArgumentException("Результат сериализации не может быть null");
+        }
         if (serialized.contains("\n") || serialized.contains("\r")) {
             throw new IllegalArgumentException(
-                    "Однострочный код (Inline) не может"
-                            + " содержать переносы строк. Используйте CodeBlock."
+                    "Однострочный код (Inline) не может содержать переносы строк. Используйте CodeBlock."
             );
         }
     }

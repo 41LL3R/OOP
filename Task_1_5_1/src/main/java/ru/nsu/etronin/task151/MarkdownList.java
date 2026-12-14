@@ -11,6 +11,12 @@ public class MarkdownList extends Element {
     private final List<Element> items;
 
     private MarkdownList(List<Element> items) {
+        if (items == null) {
+            throw new IllegalArgumentException("Список элементов не может быть null");
+        }
+        if (items.isEmpty()) {
+            throw new IllegalArgumentException("Список не может быть пустым");
+        }
         this.items = items;
     }
 
@@ -47,11 +53,17 @@ public class MarkdownList extends Element {
         private final List<Element> items = new ArrayList<>();
 
         public Builder addItem(String text) {
+            if (text == null) {
+                throw new IllegalArgumentException("Текст пункта списка не может быть null");
+            }
             items.add(new Text(text));
             return this;
         }
 
         public Builder addItem(Element element) {
+            if (element == null) {
+                throw new IllegalArgumentException("Элемент списка не может быть null");
+            }
             items.add(element);
             return this;
         }

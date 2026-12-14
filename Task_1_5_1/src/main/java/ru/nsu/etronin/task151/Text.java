@@ -9,7 +9,10 @@ public class Text extends Element {
     protected final String content;
 
     public Text(String content) {
-        this.content = content == null ? "" : content;
+        if (content == null) {
+            throw new IllegalArgumentException("Текст не может быть null");
+        }
+        this.content = content;
     }
 
     protected String shielding(String text) {

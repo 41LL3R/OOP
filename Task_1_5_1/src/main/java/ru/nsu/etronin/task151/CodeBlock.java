@@ -10,6 +10,18 @@ public class CodeBlock extends Element {
     private final Element content;
 
     public CodeBlock(String language, Element content) {
+        if (language == null) {
+            throw new IllegalArgumentException("Язык программирования не может быть null");
+        }
+        if (language.isBlank()) {
+            throw new IllegalArgumentException("Язык программирования не может быть пустым");
+        }
+        if (language.contains("\n") || language.contains("\r") || language.contains(" ")) {
+            throw new IllegalArgumentException("Язык программирования не может содержать пробелы или переносы строк");
+        }
+        if (content == null) {
+            throw new IllegalArgumentException("Содержимое блока кода не может быть null");
+        }
         this.language = language;
         this.content = content;
     }
@@ -28,8 +40,8 @@ public class CodeBlock extends Element {
             return false;
         }
         CodeBlock codeBlock = (CodeBlock) o;
-        return Objects.equals(language, codeBlock.language)
-                && Objects.equals(content, codeBlock.content);
+        return Objects.equals(language, codeBlock.language) &&
+                Objects.equals(content, codeBlock.content);
     }
 
     @Override

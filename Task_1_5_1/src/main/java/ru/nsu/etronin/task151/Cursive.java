@@ -9,10 +9,16 @@ public class Cursive extends Element {
     private final Element content;
 
     public Cursive(String content) {
+        if (content == null) {
+            throw new IllegalArgumentException("Текст курсива не может быть null");
+        }
         this.content = new Text(content);
     }
 
     public Cursive(Element content) {
+        if (content == null) {
+            throw new IllegalArgumentException("Элемент внутри Cursive не может быть null");
+        }
         this.content = content;
     }
 

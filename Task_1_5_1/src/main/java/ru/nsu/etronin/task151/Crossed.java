@@ -9,10 +9,16 @@ public class Crossed extends Element {
     private final Element content;
 
     public Crossed(String content) {
+        if (content == null) {
+            throw new IllegalArgumentException("Текст зачеркнутого элемента не может быть null");
+        }
         this.content = new Text(content);
     }
 
     public Crossed(Element content) {
+        if (content == null) {
+            throw new IllegalArgumentException("Элемент внутри Crossed не может быть null");
+        }
         this.content = content;
     }
 
